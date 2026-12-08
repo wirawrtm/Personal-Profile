@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import type { PortfolioProject } from '../data/portfolioData';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Globe, X } from 'lucide-react';
+import { CONTACT_INFO, type PortfolioProject } from '../data/portfolioData';
 
 interface ProjectModalProps {
   project: PortfolioProject | null;
@@ -45,7 +45,19 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Controls */}
-        <div className="sticky top-0 z-10 flex items-center justify-end border-b border-[#eae7df] bg-[#faf9f5]/95 px-6 py-4 backdrop-blur-sm md:px-8">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[#eae7df] bg-[#faf9f5]/95 px-6 py-4 backdrop-blur-sm md:px-8">
+          <a
+            href={project.externalUrl ?? CONTACT_INFO.websiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Website"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0b0b0b] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#f4b852] hover:text-[#0b0b0b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b]"
+          >
+            <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Website</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+
           <div className="flex items-center gap-2">
             <button
               type="button"
