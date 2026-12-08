@@ -1,3 +1,4 @@
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import {
   CONTACT_INFO,
@@ -39,7 +40,56 @@ const DIRECT_CIRCLES = [
   },
 ];
 
+function buildHeroCardPath(w: number, h: number): string {
+  if (w < 260 || h < 340) return '';
+  return [
+    `M 42 0`,
+    `L ${w - 120} 0`,
+    `A 32 32 0 0 1 ${w - 88} 32`,
+    `L ${w - 88} 44`,
+    `A 44 44 0 0 0 ${w - 44} 88`,
+    `L ${w - 32} 88`,
+    `A 32 32 0 0 1 ${w} 120`,
+    `L ${w} ${h - 42}`,
+    `A 42 42 0 0 1 ${w - 42} ${h}`,
+    `L 110 ${h}`,
+    `A 32 32 0 0 1 78 ${h - 32}`,
+    `L 78 ${h - 182}`,
+    `A 40 40 0 0 0 38 ${h - 222}`,
+    `L 32 ${h - 222}`,
+    `A 32 32 0 0 1 0 ${h - 254}`,
+    `L 0 42`,
+    `A 42 42 0 0 1 42 0`,
+    `Z`,
+  ].join(' ');
+}
+
 export function HeroSection() {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const clipId = useId();
+  const [cardSize, setCardSize] = useState({ width: 0, height: 0 });
+
+  useLayoutEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+
+    const updateSize = () => {
+      const rect = el.getBoundingClientRect();
+      const width = Math.round(rect.width);
+      const height = Math.round(rect.height);
+      setCardSize((prev) =>
+        prev.width === width && prev.height === height ? prev : { width, height },
+      );
+    };
+
+    updateSize();
+    const observer = new ResizeObserver(updateSize);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const cardClipPath = buildHeroCardPath(cardSize.width, cardSize.height);
+
   return (
     <section id="home" className="pb-14 pt-6 md:pb-20 md:pt-10">
       <div className="mx-auto max-w-[1380px] px-5 md:px-10">
@@ -59,8 +109,8 @@ export function HeroSection() {
               </h1>
 
               {/* Right-aligned professional positioning intro */}
-              <p className="mt-7 ml-auto max-w-[480px] text-right text-[14px] leading-[1.48] text-[#1a1a1a] md:mt-9 md:text-[15px]">
-                <strong className="mb-1 block whitespace-nowrap text-[18px] font-bold text-[#0b0b0b]">
+              <p className="mt-7 ml-auto max-w-[540px] text-right text-[14px] leading-[1.48] text-[#1a1a1a] md:mt-9 md:text-[15px]">
+                <strong className="mb-1.5 block text-[18px] leading-[1.3] font-bold text-[#0b0b0b] [text-wrap:balance]">
                   Business Analyst — Commercial &amp; Business Controller.
                 </strong>
                 Bridging market demand with supply chain execution through structured demand
@@ -109,49 +159,68 @@ export function HeroSection() {
 
           {/* RIGHT COLUMN on Desktop / Block 2 on Mobile (right after in, app, mail, cv): Signature Sculptural Golden-Amber Card */}
           <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2">
-            <div className="relative h-full min-h-[430px] w-full sm:min-h-[520px] lg:min-h-[580px]">
-              {/* Main golden card with warm ambient glow (clips portrait only) */}
-              <div className="relative h-full w-full overflow-hidden rounded-[42px] bg-[#f4b852] shadow-[0_32px_72px_-24px_rgba(244,184,82,0.55)]">
-                <img
-                  src={HERO_PORTRAIT_URL}
-                  alt="Aditya Wiratama — Business Analyst & Commercial Controller"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-right"
-                />
-
-                {/* Delicate white cursive signature in upper-left space */}
-                <svg
-                  viewBox="0 0 240 110"
-                  fill="none"
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-6 left-7 h-20 w-44 opacity-95 drop-shadow-xs sm:top-8 sm:left-9 sm:h-24 sm:w-52"
-                >
-                  <path
-                    d="M32 78L58 24L72 76M40 58H74"
-                    stroke="#FFFFFF"
-                    strokeWidth="2.1"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M84 66C92 48 106 46 108 62C110 74 124 44 134 62C142 74 156 50 168 62C178 72 192 54 214 60"
-                    stroke="#FFFFFF"
-                    strokeWidth="1.9"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M28 84L188 74"
-                    stroke="#FFFFFF"
-                    strokeWidth="1.3"
-                    strokeLinecap="round"
-                    opacity="0.85"
-                  />
+            <div
+              ref={cardRef}
+              className="relative h-full min-h-[430px] w-full sm:min-h-[520px] lg:min-h-[580px]"
+            >
+              {cardClipPath && (
+                <svg width="0" height="0" className="pointer-events-none absolute" aria-hidden="true">
+                  <defs>
+                    <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
+                      <path d={cardClipPath} />
+                    </clipPath>
+                  </defs>
                 </svg>
+              )}
+
+              {/* Warm contoured ambient glow around the cut golden silhouette */}
+              <div className="h-full w-full [filter:drop-shadow(0_28px_42px_rgba(244,184,82,0.38))]">
+                {/* Main golden card with transparent concave cutouts */}
+                <div
+                  style={cardClipPath ? { clipPath: `url(#${clipId})` } : undefined}
+                  className="relative h-full w-full overflow-hidden rounded-[42px] bg-[#f4b852]"
+                >
+                  <img
+                    src={HERO_PORTRAIT_URL}
+                    alt="Aditya Wiratama — Business Analyst & Commercial Controller"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover object-right"
+                  />
+
+                  {/* Delicate white cursive signature in upper-left space */}
+                  <svg
+                    viewBox="0 0 240 110"
+                    fill="none"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-6 left-7 h-20 w-44 opacity-95 drop-shadow-xs sm:top-8 sm:left-9 sm:h-24 sm:w-52"
+                  >
+                    <path
+                      d="M32 78L58 24L72 76M40 58H74"
+                      stroke="#FFFFFF"
+                      strokeWidth="2.1"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M84 66C92 48 106 46 108 62C110 74 124 44 134 62C142 74 156 50 168 62C178 72 192 54 214 60"
+                      stroke="#FFFFFF"
+                      strokeWidth="1.9"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M28 84L188 74"
+                      stroke="#FFFFFF"
+                      strokeWidth="1.3"
+                      strokeLinecap="round"
+                      opacity="0.85"
+                    />
+                  </svg>
+                </div>
               </div>
 
-              {/* TOP-RIGHT CONCAVE CUTOUT NOTCH + UNCLIPPED BLACK LINKEDIN BUTTON */}
-              <div className="absolute -top-px -right-px z-10 flex h-[88px] w-[88px] items-start justify-end rounded-bl-[44px] bg-[#faf9f5] pt-0.5 pr-0.5">
+              {/* TOP-RIGHT TRANSPARENT CUTOUT DOCK + BLACK LINKEDIN BUTTON */}
+              <div className="absolute top-0 right-0 z-10 flex h-[88px] w-[88px] items-start justify-end pt-0.5 pr-0.5">
                 <a
                   href={CONTACT_INFO.linkedinUrl}
                   target="_blank"
@@ -168,32 +237,10 @@ export function HeroSection() {
                     <path d="M6.94 8.5a1.56 1.56 0 1 1 0-3.12 1.56 1.56 0 0 1 0 3.12ZM5.5 9.75h2.88V19H5.5V9.75Zm4.66 0h2.76v1.26h.04c.38-.73 1.32-1.5 2.72-1.5 2.91 0 3.45 1.92 3.45 4.41V19h-2.88v-4.5c0-1.07-.02-2.45-1.5-2.45-1.5 0-1.73 1.17-1.73 2.38V19h-2.88V9.75Z" />
                   </svg>
                 </a>
-
-                <svg
-                  width="32"
-                  height="32"
-                  viewBox="0 0 32 32"
-                  fill="none"
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-0 -left-[31px]"
-                >
-                  <path d="M0 0 L32 0 L32 32 A32 32 0 0 0 0 0 Z" fill="#faf9f5" />
-                </svg>
-
-                <svg
-                  width="32"
-                  height="32"
-                  viewBox="0 0 32 32"
-                  fill="none"
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-[31px] right-0"
-                >
-                  <path d="M0 0 L32 0 L32 32 A32 32 0 0 0 0 0 Z" fill="#faf9f5" />
-                </svg>
               </div>
 
-              {/* BOTTOM-LEFT VERTICAL CONCAVE CUTOUT NOTCH + WHATSAPP, GMAIL & PORTFOLIO ARROW CIRCLES */}
-              <div className="absolute -bottom-px -left-px z-10 flex h-[222px] w-[78px] flex-col items-start justify-end gap-2.5 rounded-tr-[40px] bg-[#faf9f5] pt-3 pr-3 pb-0.5 pl-0.5">
+              {/* BOTTOM-LEFT TRANSPARENT CONCAVE CUTOUT DOCK + WHATSAPP, GMAIL & PORTFOLIO ARROW CIRCLES */}
+              <div className="absolute bottom-0 left-0 z-10 flex h-[222px] w-[78px] flex-col items-start justify-end gap-2.5 pt-3 pr-3 pb-0.5 pl-0.5">
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
@@ -233,28 +280,6 @@ export function HeroSection() {
                 >
                   <ArrowUpRight className="h-6 w-6 stroke-[1.75]" aria-hidden="true" />
                 </a>
-
-                <svg
-                  width="32"
-                  height="32"
-                  viewBox="0 0 32 32"
-                  fill="none"
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-[31px] left-0"
-                >
-                  <path d="M0 32 L0 0 A32 32 0 0 0 32 32 Z" fill="#faf9f5" />
-                </svg>
-
-                <svg
-                  width="32"
-                  height="32"
-                  viewBox="0 0 32 32"
-                  fill="none"
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-0 -right-[31px]"
-                >
-                  <path d="M0 32 L0 0 A32 32 0 0 0 32 32 Z" fill="#faf9f5" />
-                </svg>
               </div>
             </div>
           </div>
