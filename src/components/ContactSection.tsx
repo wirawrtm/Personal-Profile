@@ -1,15 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import {
-  AlertCircle,
-  ArrowUpRight,
-  CheckCircle2,
-  Download,
-  Globe,
-  Linkedin,
-  Mail,
-  Phone,
-} from 'lucide-react';
-import { CONTACT_INFO, CV_PDF_URL } from '../data/portfolioData';
+import { AlertCircle, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { CONTACT_INFO } from '../data/portfolioData';
 
 interface FormValues {
   name: string;
@@ -85,94 +76,23 @@ export function ContactSection() {
     <section id="contact" className="border-t border-[#eae7df] py-16 md:py-24">
       <div className="mx-auto max-w-[1380px] px-5 md:px-10">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Direct Info Column matching Aditya Wiratama's CV */}
-          <div className="flex flex-col justify-between lg:col-span-5">
-            <div>
-              <p className="text-xs font-medium text-[#5c5b56]">Contact / Inquiries</p>
-              <h2
-                className="mt-2 font-display font-extrabold tracking-[-0.04em] text-[#0b0b0b]"
-                style={{
-                  fontSize: 'clamp(2.2rem, 4.2vw, 3.6rem)',
-                  lineHeight: 0.96,
-                  textWrap: 'balance',
-                }}
-              >
-                get in touch
-              </h2>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#5c5b56] md:text-[15px]">
-                Open to conversations on commercial strategy, business controlling, integrated
-                demand and supply planning (IBP/S&amp;OP), and custom app-based decision systems.
-              </p>
-            </div>
-
-            <div className="mt-10 space-y-5 border-t border-[#eae7df] pt-8 text-sm">
-              <div className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#d99726]" aria-hidden="true" />
-                <div>
-                  <p className="text-xs text-[#5c5b56]">Email</p>
-                  <a
-                    href={`mailto:${CONTACT_INFO.email}`}
-                    className="font-semibold text-[#0b0b0b] underline-offset-4 hover:underline"
-                  >
-                    {CONTACT_INFO.email}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#d99726]" aria-hidden="true" />
-                <div>
-                  <p className="text-xs text-[#5c5b56]">Phone</p>
-                  <a
-                    href={`tel:${CONTACT_INFO.phone}`}
-                    className="font-mono font-medium text-[#0b0b0b] tabular-nums underline-offset-4 hover:underline"
-                  >
-                    {CONTACT_INFO.phone}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <Linkedin className="mt-0.5 h-4 w-4 shrink-0 text-[#d99726]" aria-hidden="true" />
-                <div>
-                  <p className="text-xs text-[#5c5b56]">LinkedIn</p>
-                  <a
-                    href={CONTACT_INFO.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-[#0b0b0b] underline-offset-4 hover:underline"
-                  >
-                    {CONTACT_INFO.linkedinDisplay}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <Globe className="mt-0.5 h-4 w-4 shrink-0 text-[#d99726]" aria-hidden="true" />
-                <div>
-                  <p className="text-xs text-[#5c5b56]">Website</p>
-                  <a
-                    href={CONTACT_INFO.websiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-[#0b0b0b] underline-offset-4 hover:underline"
-                  >
-                    {CONTACT_INFO.websiteDisplay}
-                  </a>
-                </div>
-              </div>
-
-              <div className="border-t border-[#eae7df] pt-5">
-                <a
-                  href={CV_PDF_URL}
-                  download="CV-Aditya-Wiratama.pdf"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#0b0b0b] px-4 py-2 text-xs font-semibold text-[#0b0b0b] transition-colors hover:bg-[#0b0b0b] hover:text-white"
-                >
-                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Download Aditya Wiratama CV (PDF)</span>
-                </a>
-              </div>
-            </div>
+          {/* Left Direct Intro Column */}
+          <div className="lg:col-span-5">
+            <p className="text-xs font-medium text-[#5c5b56]">Contact / Inquiries</p>
+            <h2
+              className="mt-2 font-display font-extrabold tracking-[-0.04em] text-[#0b0b0b]"
+              style={{
+                fontSize: 'clamp(2.2rem, 4.2vw, 3.6rem)',
+                lineHeight: 0.96,
+                textWrap: 'balance',
+              }}
+            >
+              get in touch
+            </h2>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#5c5b56] md:text-[15px]">
+              Open to conversations on commercial strategy, business controlling, integrated
+              demand and supply planning (IBP/S&amp;OP), and custom app-based decision systems.
+            </p>
           </div>
 
           {/* Right Responsive Form Card */}

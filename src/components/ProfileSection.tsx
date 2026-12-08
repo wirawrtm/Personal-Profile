@@ -149,12 +149,20 @@ export function ProfileSection() {
                 </p>
               </div>
 
-              {/* Clean unboxed Core Expertise list with slash separators */}
+              {/* Neat 2-column bulleted Core Expertise list */}
               <div className="mt-6 border-t border-[#eae7df] pt-5">
                 <p className="text-xs font-semibold text-[#0b0b0b]">Core Expertise</p>
-                <p className="mt-2 text-[13.5px] leading-relaxed text-[#5c5b56]">
-                  {CORE_EXPERTISE.join(' / ')}
-                </p>
+                <ul className="mt-3 grid grid-cols-1 gap-x-8 gap-y-2 text-[13.5px] leading-snug text-[#2c2c29] sm:grid-cols-2">
+                  {CORE_EXPERTISE.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#d99726]"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
 

@@ -1,5 +1,18 @@
-import { Briefcase, GraduationCap } from 'lucide-react';
-import { EDUCATION_ITEMS, WORK_EXPERIENCES } from '../data/portfolioData';
+import {
+  Briefcase,
+  Download,
+  Globe,
+  GraduationCap,
+  Linkedin,
+  Mail,
+  Phone,
+} from 'lucide-react';
+import {
+  CONTACT_INFO,
+  CV_PDF_URL,
+  EDUCATION_ITEMS,
+  WORK_EXPERIENCES,
+} from '../data/portfolioData';
 
 function CompanyMark({ company }: { company: string }) {
   const isAdvanta = company.toLowerCase().includes('advanta');
@@ -109,6 +122,79 @@ export function ExperienceSection() {
                     <p className="mt-0.5 text-xs text-[#5c5b56]">{edu.degree}</p>
                   </div>
                 ))}
+              </div>
+            </div>
+
+            {/* Direct Contact Info & CV Download (moved after Education) */}
+            <div
+              id="contact"
+              className="mt-8 scroll-mt-24 space-y-4 border-t border-[#eae7df] pt-6 text-sm"
+            >
+              <div className="flex items-start gap-3">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#d99726]" aria-hidden="true" />
+                <div>
+                  <p className="text-xs text-[#5c5b56]">Email</p>
+                  <a
+                    href={`mailto:${CONTACT_INFO.email}`}
+                    className="font-semibold text-[#0b0b0b] underline-offset-4 hover:underline"
+                  >
+                    {CONTACT_INFO.email}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#d99726]" aria-hidden="true" />
+                <div>
+                  <p className="text-xs text-[#5c5b56]">Phone</p>
+                  <a
+                    href={`tel:${CONTACT_INFO.phone}`}
+                    className="font-mono font-medium text-[#0b0b0b] tabular-nums underline-offset-4 hover:underline"
+                  >
+                    {CONTACT_INFO.phone}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Linkedin className="mt-0.5 h-4 w-4 shrink-0 text-[#d99726]" aria-hidden="true" />
+                <div>
+                  <p className="text-xs text-[#5c5b56]">LinkedIn</p>
+                  <a
+                    href={CONTACT_INFO.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-[#0b0b0b] underline-offset-4 hover:underline"
+                  >
+                    {CONTACT_INFO.linkedinDisplay}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Globe className="mt-0.5 h-4 w-4 shrink-0 text-[#d99726]" aria-hidden="true" />
+                <div>
+                  <p className="text-xs text-[#5c5b56]">Website</p>
+                  <a
+                    href={CONTACT_INFO.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-[#0b0b0b] underline-offset-4 hover:underline"
+                  >
+                    {CONTACT_INFO.websiteDisplay}
+                  </a>
+                </div>
+              </div>
+
+              <div className="border-t border-[#eae7df] pt-4">
+                <a
+                  href={CV_PDF_URL}
+                  download="CV-Aditya-Wiratama.pdf"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#0b0b0b] px-4 py-2 text-xs font-semibold text-[#0b0b0b] transition-colors hover:bg-[#0b0b0b] hover:text-white"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Download Aditya Wiratama CV (PDF)</span>
+                </a>
               </div>
             </div>
           </div>

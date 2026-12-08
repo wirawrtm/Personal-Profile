@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { ContactSection } from './components/ContactSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -38,7 +37,6 @@ export default function App() {
           onOpenProjectModal={setModalProject}
         />
         <ExperienceSection />
-        <ContactSection />
       </main>
       <Footer />
       <ProjectModal
