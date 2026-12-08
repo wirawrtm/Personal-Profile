@@ -1,0 +1,198 @@
+import { Briefcase, GraduationCap } from 'lucide-react';
+import { EDUCATION_ITEMS, WORK_EXPERIENCES } from '../data/portfolioData';
+
+function CompanyMark({ company }: { company: string }) {
+  const isAdvanta = company.toLowerCase().includes('advanta');
+
+  if (isAdvanta) {
+    return (
+      <span
+        aria-hidden="true"
+        className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#f4b852]/25 text-[#0b0b0b]"
+      >
+        <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4">
+          <path
+            d="M10 3C6.5 5.2 4.5 8.5 4.5 11.8C4.5 14.9 7 17 10 17C13 17 15.5 14.9 15.5 11.8C15.5 8.5 13.5 5.2 10 3Z"
+            fill="#f4b852"
+            stroke="#0b0b0b"
+            strokeWidth="1.4"
+            strokeLinejoin="round"
+          />
+          <path d="M10 7V16.5" stroke="#0b0b0b" strokeWidth="1.3" strokeLinecap="round" />
+        </svg>
+      </span>
+    );
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#0b0b0b] text-[#f4b852]"
+    >
+      <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4">
+        <path
+          d="M3.5 13.5C6.2 9.2 10.6 7.4 16.5 6.5"
+          stroke="#f4b852"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M5.5 15.2C8.4 12.1 12 10.9 16.5 10.4"
+          stroke="#faf9f5"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </svg>
+    </span>
+  );
+}
+
+export function ExperienceSection() {
+  return (
+    <section
+      id="experience"
+      className="overflow-x-clip border-t border-[#eae7df] py-16 md:py-24"
+    >
+      <div className="mx-auto max-w-[1380px] px-5 md:px-10">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Intro + Key Metrics + Education Column */}
+          <div className="lg:col-span-4">
+            <p className="text-xs font-medium text-[#5c5b56]">
+              Work Experience / 2019 – Present
+            </p>
+            <h2
+              className="mt-2 font-display font-extrabold tracking-[-0.04em] text-[#0b0b0b]"
+              style={{
+                fontSize: 'clamp(2rem, 3.8vw, 3.25rem)',
+                lineHeight: 0.98,
+                textWrap: 'balance',
+              }}
+            >
+              career timeline
+            </h2>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#5c5b56]">
+              Proven track record in business analysis, commercial controlling, and data-driven
+              growth across multinational agribusiness and national banking.
+            </p>
+
+            {/* Condensed italic CV highlights echoing hero stats */}
+            <div className="mt-8 grid grid-cols-2 gap-4 border-t border-[#eae7df] pt-6">
+              <div>
+                <p className="font-display text-3xl font-extrabold italic tracking-tight text-[#0b0b0b] tabular-nums">
+                  +10%
+                </p>
+                <p className="mt-1 text-xs text-[#5c5b56]">Business growth (Bank Mandiri)</p>
+              </div>
+              <div>
+                <p className="font-display text-3xl font-extrabold italic tracking-tight text-[#0b0b0b] tabular-nums">
+                  &lt;4%
+                </p>
+                <p className="mt-1 text-xs text-[#5c5b56]">NPL ratio maintained</p>
+              </div>
+            </div>
+
+            {/* Education Block matching CV */}
+            <div className="mt-8 border-t border-[#eae7df] pt-6">
+              <div className="flex items-center gap-2 font-mono text-xs font-bold tracking-[0.14em] text-[#0b0b0b] uppercase">
+                <GraduationCap className="h-4 w-4 text-[#d99726]" aria-hidden="true" />
+                <span>Education</span>
+              </div>
+              <div className="mt-4 space-y-4">
+                {EDUCATION_ITEMS.map((edu) => (
+                  <div key={edu.institution}>
+                    <span className="inline-block rounded-md bg-[#0b0b0b] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#faf9f5] tabular-nums">
+                      {edu.period}
+                    </span>
+                    <p className="mt-2 font-display text-sm font-bold text-[#0b0b0b]">
+                      {edu.institution}
+                    </p>
+                    <p className="mt-0.5 text-xs text-[#5c5b56]">{edu.degree}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Vertical Timeline Card matching Reference Layout in Site Theme */}
+          <div className="lg:col-span-8">
+            <div className="relative rounded-[32px] border border-[#eae7df] bg-white px-6 py-8 sm:px-10 sm:py-10 md:px-12 md:py-11">
+              {/* Tilted Top-Right Tenure Ribbon Badge (Golden Amber Theme Accent) */}
+              <div className="pointer-events-none absolute top-5 right-4 z-10 rotate-[9deg] rounded-full bg-[#f4b852] px-5 py-2 font-mono text-xs font-bold tracking-wide text-[#0b0b0b] shadow-[0_14px_28px_-6px_rgba(244,184,82,0.65)] sm:top-7 sm:-right-4 sm:px-6 sm:py-2.5 sm:text-sm">
+                7+ Years
+              </div>
+
+              {/* Card Header: Briefcase Icon + Monospace Title */}
+              <div className="flex items-center gap-3 pr-28">
+                <Briefcase
+                  className="h-4 w-4 shrink-0 text-[#0b0b0b] stroke-[2.2]"
+                  aria-hidden="true"
+                />
+                <h3 className="font-mono text-xs font-bold tracking-[0.18em] text-[#0b0b0b] uppercase sm:text-sm">
+                  Professional Experience
+                </h3>
+              </div>
+
+              {/* Vertical Timeline Rail & Chronological Entries */}
+              <div className="relative mt-9 space-y-11 sm:mt-10 sm:space-y-12">
+                {/* Continuous Vertical Timeline Line */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-3.5 bottom-6 left-[5px] w-px bg-[#e6e2d8]"
+                />
+
+                {WORK_EXPERIENCES.map((exp) => (
+                  <article key={exp.id} className="relative pl-8 sm:pl-10">
+                    {/* Golden Amber Timeline Node Dot */}
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-[9px] left-0 h-[11px] w-[11px] rounded-full bg-[#f4b852] ring-4 ring-white"
+                    />
+
+                    {/* Dark Rounded Period Pill */}
+                    <div className="inline-flex items-center rounded-lg bg-[#0b0b0b] px-4 py-1.5 font-mono text-xs font-semibold tracking-wide text-[#faf9f5] shadow-[0_8px_18px_-6px_rgba(11,11,11,0.35)] tabular-nums">
+                      {exp.period}
+                    </div>
+
+                    {/* Two-Column Split: Role & Company (Left) + Description & Highlights (Right) */}
+                    <div className="mt-5 grid grid-cols-1 items-start gap-5 md:grid-cols-12 md:gap-7">
+                      {/* Left Column (Kotak Merah): Role "at" Brand Mark + Company Name */}
+                      <div className="md:col-span-4">
+                        <h4 className="flex flex-col items-start gap-2.5 text-[15px] font-semibold leading-snug text-[#141414]">
+                          <span>{exp.role} at</span>
+                          <span className="inline-flex items-center gap-2 font-display text-base font-extrabold tracking-tight text-[#0b0b0b]">
+                            <CompanyMark company={exp.company} />
+                            <span>{exp.company}</span>
+                          </span>
+                        </h4>
+                      </div>
+
+                      {/* Right Column (Kotak Hijau): Stacked Description Paragraphs & Disciplines */}
+                      <div className="md:col-span-8">
+                        <div className="space-y-3.5 text-sm leading-[1.68] text-[#45443f]">
+                          <p>{exp.summary}</p>
+
+                          {exp.highlights.map((item) => (
+                            <p key={item.label}>
+                              <span className="font-semibold text-[#0b0b0b]">{item.label}</span> —{' '}
+                              {item.detail}
+                            </p>
+                          ))}
+                        </div>
+
+                        {/* Quiet Discipline Footer Line */}
+                        <p className="mt-4 font-mono text-[11px] text-[#7a7870]">
+                          {exp.disciplines.join(' · ')}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
