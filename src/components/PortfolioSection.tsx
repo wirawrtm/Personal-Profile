@@ -252,10 +252,6 @@ export function PortfolioSection({
                       {activeProject.kpiLabel}
                     </p>
                   </div>
-
-                  <div className="relative z-10 border-t border-current/15 pt-3 pr-16 text-[11px] leading-relaxed opacity-75">
-                    {activeProject.frameworks.join(' / ')}
-                  </div>
                 </div>
 
                 {/* Unclipped Concave Bottom-Right Cutout Button (Opens Fullscreen Detail View) */}
@@ -323,12 +319,7 @@ export function PortfolioSection({
                 </div>
 
                 {/* Action Footer & Prev/Next Stepper */}
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#eae7df] pt-4">
-                  <div className="text-xs text-[#5c5b56]">
-                    <span className="font-semibold text-[#0b0b0b]">Organization:</span>{' '}
-                    {activeProject.company}
-                  </div>
-
+                <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-[#eae7df] pt-4">
                   <div className="flex flex-wrap items-center gap-2">
                     {activeProject.externalUrl && (
                       <a

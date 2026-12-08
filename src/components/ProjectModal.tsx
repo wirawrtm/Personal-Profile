@@ -45,15 +45,7 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Controls */}
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#eae7df] bg-[#faf9f5]/95 px-6 py-4 backdrop-blur-sm md:px-8">
-          <div className="flex items-center gap-2 text-xs text-[#5c5b56]">
-            <span>{project.category}</span>
-            <span aria-hidden="true">/</span>
-            <span className="font-mono tabular-nums">{project.year}</span>
-            <span aria-hidden="true">/</span>
-            <span>{project.company}</span>
-          </div>
-
+        <div className="sticky top-0 z-10 flex items-center justify-end border-b border-[#eae7df] bg-[#faf9f5]/95 px-6 py-4 backdrop-blur-sm md:px-8">
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -140,15 +132,6 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
             <div className="space-y-5 border-t border-[#eae7df] pt-5 md:col-span-5 md:border-t-0 md:border-l md:pt-0 md:pl-7">
               <div>
                 <p className="text-xs font-medium text-[#5c5b56]">Organization &amp; Role</p>
-                <p className="mt-1 text-sm font-semibold text-[#0b0b0b]">{project.company}</p>
-                <p className="text-sm text-[#5c5b56]">{project.role}</p>
-              </div>
-
-              <div>
-                <p className="text-xs font-medium text-[#5c5b56]">Frameworks &amp; Expertise</p>
-                <p className="mt-1 font-mono text-xs leading-relaxed text-[#0b0b0b]">
-                  {project.frameworks.join(' / ')}
-                </p>
               </div>
 
               <div>

@@ -18,36 +18,6 @@ export function Footer() {
             © 2026 {CONTACT_INFO.fullName} / Business Analyst - Commercial &amp; Business Controller
           </span>
         </div>
-
-        <div className="flex flex-wrap items-center gap-4">
-          <a href="#home" className="transition-colors hover:text-[#0b0b0b]">
-            Home
-          </a>
-          <span aria-hidden="true" className="text-[#d6d2c8]">
-            /
-          </span>
-          <a href="#about" className="transition-colors hover:text-[#0b0b0b]">
-            About
-          </a>
-          <span aria-hidden="true" className="text-[#d6d2c8]">
-            /
-          </span>
-          <a href="#portfolio" className="transition-colors hover:text-[#0b0b0b]">
-            Portfolio
-          </a>
-          <span aria-hidden="true" className="text-[#d6d2c8]">
-            /
-          </span>
-          <a href="#experience" className="transition-colors hover:text-[#0b0b0b]">
-            Experience
-          </a>
-          <span aria-hidden="true" className="text-[#d6d2c8]">
-            /
-          </span>
-          <a href="#contact" className="transition-colors hover:text-[#0b0b0b]">
-            Contact
-          </a>
-        </div>
       </div>
     </footer>
   );
