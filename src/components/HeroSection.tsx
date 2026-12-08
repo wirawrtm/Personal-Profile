@@ -18,20 +18,6 @@ const DIRECT_CIRCLES = [
     download: false,
   },
   {
-    code: 'app',
-    label: 'Visit vilab.app',
-    href: CONTACT_INFO.websiteUrl,
-    external: true,
-    download: false,
-  },
-  {
-    code: 'mail',
-    label: 'Send email to villatama11@gmail.com',
-    href: `mailto:${CONTACT_INFO.email}`,
-    external: false,
-    download: false,
-  },
-  {
     code: 'cv',
     label: 'Download Aditya Wiratama CV (PDF)',
     href: CV_PDF_URL,
@@ -118,8 +104,8 @@ export function HeroSection() {
               </p>
             </div>
 
-            {/* Touching circular direct buttons + extending faint hairline + My Project button */}
-            <div className="mt-8 flex items-center gap-3 md:mt-10 lg:mt-12">
+            {/* Touching circular direct buttons + extending faint hairline + My WhatsApp & My Project buttons */}
+            <div className="mt-8 flex flex-wrap items-center gap-2 sm:flex-nowrap sm:gap-3 md:mt-10 lg:mt-12">
               <div
                 className="flex shrink-0 items-center -space-x-px"
                 role="group"
@@ -139,21 +125,33 @@ export function HeroSection() {
                   </a>
                 ))}
               </div>
-              <div className="h-px min-w-4 flex-1 bg-[#eae7df]" aria-hidden="true" />
-              <a
-                href="#portfolio"
-                onClick={(e) => {
-                  const target = document.getElementById('portfolio');
-                  if (target) {
-                    e.preventDefault();
-                    target.scrollIntoView({ behavior: 'smooth' });
-                  }
-                }}
-                className="inline-flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0b0b0b] px-5 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#f4b852] hover:text-[#0b0b0b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b]"
-              >
-                <span>My Project</span>
-                <ArrowUpRight className="h-3.5 w-3.5 stroke-[2]" aria-hidden="true" />
-              </a>
+              <div className="hidden h-px min-w-3 flex-1 bg-[#eae7df] sm:block" aria-hidden="true" />
+              <div className="ml-auto flex items-center gap-2 sm:ml-0 sm:gap-2.5">
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat with Aditya Wiratama on WhatsApp"
+                  className="inline-flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0b0b0b] px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#f4b852] hover:text-[#0b0b0b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b] sm:px-5"
+                >
+                  <span>My WhatsApp</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 stroke-[2]" aria-hidden="true" />
+                </a>
+                <a
+                  href="#portfolio"
+                  onClick={(e) => {
+                    const target = document.getElementById('portfolio');
+                    if (target) {
+                      e.preventDefault();
+                      target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }}
+                  className="inline-flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0b0b0b] px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#f4b852] hover:text-[#0b0b0b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b] sm:px-5"
+                >
+                  <span>My Project</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 stroke-[2]" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
 

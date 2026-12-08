@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { PROFILE_PORTRAIT_URL } from '../data/portfolioData';
+import { HERO_PORTRAIT_URL } from '../data/portfolioData';
 
 const NAV_ITEMS = [
   { label: 'Home', href: '#home' },
@@ -70,10 +70,10 @@ export function Header() {
               className="inline-flex items-center rounded-full transition-opacity duration-150 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b0b0b]"
             >
               <img
-                src={PROFILE_PORTRAIT_URL}
+                src={HERO_PORTRAIT_URL}
                 alt="Aditya Wiratama"
                 referrerPolicy="no-referrer"
-                className="h-8 w-8 rounded-full border border-black/10 object-cover object-top"
+                className="h-8 w-8 rounded-full border border-black/10 object-cover object-right-top"
               />
             </a>
 
