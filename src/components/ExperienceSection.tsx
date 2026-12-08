@@ -157,6 +157,28 @@ export function ExperienceSection() {
               </div>
 
               <div className="flex items-start gap-3">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#d99726]"
+                >
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.82 14.01c-.25.7-1.44 1.33-2 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.79 1.3 1.69 2.11 1.16 1.04 2.14 1.36 2.44 1.51.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43Z" />
+                </svg>
+                <div>
+                  <p className="text-xs text-[#5c5b56]">WhatsApp</p>
+                  <a
+                    href={`https://wa.me/${CONTACT_INFO.phone.replace(/\D/g, '').replace(/^0/, '62')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono font-medium text-[#0b0b0b] tabular-nums underline-offset-4 hover:underline"
+                  >
+                    Chat on WhatsApp ({CONTACT_INFO.phone})
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
                 <Linkedin className="mt-0.5 h-4 w-4 shrink-0 text-[#d99726]" aria-hidden="true" />
                 <div>
                   <p className="text-xs text-[#5c5b56]">LinkedIn</p>
@@ -259,8 +281,10 @@ export function ExperienceSection() {
 
                           {exp.highlights.map((item) => (
                             <p key={item.label}>
-                              <span className="font-semibold text-[#0b0b0b]">{item.label}</span> —{' '}
-                              {item.detail}
+                              <span className="font-display text-[15.5px] font-bold tracking-tight text-[#d99726]">
+                                {item.label}
+                              </span>{' '}
+                              — {item.detail}
                             </p>
                           ))}
                         </div>
