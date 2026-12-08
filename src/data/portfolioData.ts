@@ -53,7 +53,7 @@ export interface MetricItem {
 }
 
 export const HERO_PORTRAIT_URL =
-  '/src/assets/images/hero_visual_poetry_portrait_1796543901438.jpg';
+  '/assets/aistudio/55A52531-4134-47A4-A8E0-F8DC1E704B99_889e46f2.png';
 
 export const PROFILE_PORTRAIT_URL =
   '/src/assets/images/profile_studio_portrait_1796543292748.jpg';

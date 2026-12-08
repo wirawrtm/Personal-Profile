@@ -178,13 +178,13 @@ export function HeroSection() {
                 {/* Main golden card with transparent concave cutouts */}
                 <div
                   style={cardClipPath ? { clipPath: `url(#${clipId})` } : undefined}
-                  className="relative h-full w-full overflow-hidden rounded-[42px] bg-[#f4b852]"
+                  className="relative h-full w-full overflow-hidden rounded-[42px] bg-gradient-to-b from-[#fcc731] via-[#fec936] to-[#fcc42d]"
                 >
                   <img
                     src={HERO_PORTRAIT_URL}
                     alt="Aditya Wiratama — Business Analyst & Commercial Controller"
                     referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover object-right"
+                    className="h-full w-full translate-x-[4%] object-cover object-right-top [mask-image:linear-gradient(to_right,transparent_0%,black_14%)] sm:translate-x-[5%]"
                   />
 
                   {/* Delicate white cursive signature in upper-left space */}
