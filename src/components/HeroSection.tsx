@@ -60,7 +60,7 @@ export function HeroSection() {
 
               {/* Right-aligned professional positioning intro */}
               <p className="mt-7 ml-auto max-w-[480px] text-right text-[14px] leading-[1.48] text-[#1a1a1a] md:mt-9 md:text-[15px]">
-                <strong className="mb-1 block whitespace-nowrap text-[11.5px] font-bold text-[#0b0b0b] min-[420px]:text-[13px] md:text-[15px]">
+                <strong className="mb-1 block whitespace-nowrap text-[18px] font-bold text-[#0b0b0b]">
                   Business Analyst — Commercial &amp; Business Controller.
                 </strong>
                 Bridging market demand with supply chain execution through structured demand
