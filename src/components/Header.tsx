@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { HERO_PORTRAIT_URL } from '../data/portfolioData';
+import { BRAND_LOGO_URL, HERO_PORTRAIT_URL } from '../data/portfolioData';
 
 const NAV_ITEMS = [
   { label: 'Home', href: '#home' },
@@ -17,30 +17,18 @@ export function Header() {
     <header className="sticky top-0 z-40 bg-[#faf9f5]/95 backdrop-blur-sm">
       <div className="mx-auto max-w-[1380px] px-5 pt-3 md:px-10">
         <div className="flex items-center justify-between gap-8 border-t border-b border-[#eae7df] py-4">
-          {/* Zone 1: Pure geometric logo mark matching reference */}
+          {/* Zone 1: Brand logo mark */}
           <a
             href="#home"
             aria-label="Aditya Wiratama — Home"
-            className="inline-flex shrink-0 items-center whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b0b0b]"
+            className="inline-flex h-8 w-14 shrink-0 items-center justify-center overflow-hidden whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b0b0b]"
           >
-            <svg
-              width="48"
-              height="24"
-              viewBox="0 0 48 24"
-              fill="none"
-              aria-hidden="true"
-              className="shrink-0"
-            >
-              <circle cx="11" cy="12" r="10" fill="#0b0b0b" />
-              <path
-                d="M32 2C26.4772 2 22 6.47715 22 12C22 17.5228 26.4772 22 32 22V2Z"
-                fill="#0b0b0b"
-              />
-              <path
-                d="M44 2C38.4772 2 34 6.47715 34 12C34 17.5228 38.4772 22 44 22V2Z"
-                fill="#0b0b0b"
-              />
-            </svg>
+            <img
+              src={BRAND_LOGO_URL}
+              alt="Aditya Wiratama"
+              referrerPolicy="no-referrer"
+              className="h-[64px] w-[96px] max-w-none shrink-0 -translate-x-[2.5px] object-contain mix-blend-multiply"
+            />
           </a>
 
           {/* Zone 2: Clean single-line links separated by subtle diagonal slashes */}

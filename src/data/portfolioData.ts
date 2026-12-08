@@ -58,6 +58,9 @@ export const HERO_PORTRAIT_URL =
 export const PROFILE_PORTRAIT_URL =
   '/src/assets/images/profile_studio_portrait_1796543292748.jpg';
 
+export const BRAND_LOGO_URL =
+  '/assets/aistudio/73C0AE44-1902-44E0-B8E6-9A68CE17E938_b9c22c9b.png';
+
 export const CV_PDF_URL = '/assets/aistudio/CV-ADITYA-ATS-V1_5605aa09.pdf';
 
 export const CONTACT_INFO = {
