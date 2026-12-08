@@ -184,7 +184,7 @@ export function HeroSection() {
                     src={HERO_PORTRAIT_URL}
                     alt="Aditya Wiratama — Business Analyst & Commercial Controller"
                     referrerPolicy="no-referrer"
-                    className="h-full w-full translate-x-[4%] object-cover object-right-top [mask-image:linear-gradient(to_right,transparent_0%,black_14%)] sm:translate-x-[5%]"
+                    className="h-full w-full translate-x-[10%] object-cover object-right-top [mask-image:linear-gradient(to_right,transparent_0%,black_14%)] sm:translate-x-[5%]"
                   />
 
                   {/* Delicate white cursive signature in upper-left space */}
