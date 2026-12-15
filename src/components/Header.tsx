@@ -27,7 +27,7 @@ export function Header() {
               src={BRAND_LOGO_URL}
               alt="Aditya Wiratama"
               referrerPolicy="no-referrer"
-              className="h-[64px] w-[96px] max-w-none shrink-0 -translate-x-[2.5px] object-contain mix-blend-multiply"
+              className="h-[114px] w-[152px] max-w-none shrink-0 object-contain brightness-0"
             />
           </a>
 

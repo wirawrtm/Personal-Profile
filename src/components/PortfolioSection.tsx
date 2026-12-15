@@ -1,3 +1,4 @@
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 import {
   PORTFOLIO_PROJECTS,
@@ -101,18 +102,60 @@ function getCardTone(variant: PortfolioProject['visualVariant']) {
   };
 }
 
+function buildPortfolioCardPath(w: number, h: number, r: number): string {
+  if (w < 160 || h < 180) return '';
+  return [
+    `M ${r} 0`,
+    `L ${w - r} 0`,
+    `A ${r} ${r} 0 0 1 ${w} ${r}`,
+    `L ${w} ${h - 85}`,
+    `A 24 24 0 0 1 ${w - 24} ${h - 61}`,
+    `L ${w - 27} ${h - 61}`,
+    `A 34 34 0 0 0 ${w - 61} ${h - 27}`,
+    `L ${w - 61} ${h - 24}`,
+    `A 24 24 0 0 1 ${w - 85} ${h}`,
+    `L ${r} ${h}`,
+    `A ${r} ${r} 0 0 1 0 ${h - r}`,
+    `L 0 ${r}`,
+    `A ${r} ${r} 0 0 1 ${r} 0`,
+    'Z',
+  ].join(' ');
+}
+
 export function PortfolioSection({
   activeProjectId,
   onChangeActiveProject,
   onOpenProjectModal,
 }: PortfolioSectionProps) {
   const filteredProjects = PORTFOLIO_PROJECTS;
+  const cardRef = useRef<HTMLDivElement>(null);
+  const clipId = useId();
+  const [cardSize, setCardSize] = useState({ width: 0, height: 0 });
 
   const activeIndex = Math.max(
     0,
     filteredProjects.findIndex((item) => item.id === activeProjectId),
   );
   const activeProject = filteredProjects[activeIndex] ?? filteredProjects[0];
+
+  useLayoutEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+
+    const updateSize = () => {
+      const rect = el.getBoundingClientRect();
+      const width = Math.round(rect.width);
+      const height = Math.round(rect.height);
+      setCardSize((prev) =>
+        prev.width === width && prev.height === height ? prev : { width, height },
+      );
+    };
+
+    updateSize();
+    const observer = new ResizeObserver(updateSize);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [activeProject.id]);
 
   const handleStep = (direction: 'prev' | 'next') => {
     if (filteredProjects.length <= 1) return;
@@ -122,6 +165,11 @@ export function PortfolioSection({
   };
 
   const activeTone = getCardTone(activeProject.visualVariant);
+  const cardClipPath = buildPortfolioCardPath(
+    cardSize.width,
+    cardSize.height,
+    activeProject.cardImage ? 36 : 26,
+  );
 
   return (
     <section id="portfolio" className="border-t border-[#eae7df] py-16 md:py-24">
@@ -145,9 +193,9 @@ export function PortfolioSection({
 
         {/* MASTER-DETAIL SPLIT: Slim Thumbnail Column on the Left, Main Detail Card on the Right */}
         <div className="mt-10 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[270px_minmax(0,1fr)] lg:gap-7">
-          {/* LEFT COLUMN: Compact Vertical Stack of Thumbnail Cards */}
+          {/* LEFT COLUMN: Icon-only Horizontal Row on Mobile, Full Vertical Stack on Desktop */}
           <div className="flex flex-col justify-between gap-3">
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+            <div className="grid grid-cols-5 gap-2 lg:grid-cols-1 lg:gap-2.5">
               {filteredProjects.map((project, idx) => {
                 const isSelected = project.id === activeProject.id;
                 const tone = getCardTone(project.visualVariant);
@@ -158,32 +206,55 @@ export function PortfolioSection({
                     type="button"
                     onClick={() => onChangeActiveProject(project.id)}
                     aria-pressed={isSelected}
-                    className={`group flex items-stretch gap-2.5 rounded-[20px] border p-2 text-left transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b] ${
+                    aria-label={project.title}
+                    className={`group flex aspect-square items-center justify-center rounded-[16px] border p-1.5 text-left transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b] lg:aspect-auto lg:items-stretch lg:justify-start lg:gap-2.5 lg:rounded-[20px] lg:p-2 ${
                       isSelected
                         ? 'border-[#0b0b0b] bg-white shadow-[0_14px_32px_-16px_rgba(11,11,11,0.22)]'
                         : 'border-[#eae7df] bg-[#faf9f5] hover:border-[#0b0b0b]/40 hover:bg-white'
                     }`}
                   >
                     {/* Compact Thumbnail Visual Swatch */}
-                    <div
-                      className={`relative flex w-[76px] shrink-0 flex-col justify-between overflow-hidden rounded-[13px] p-2 ${tone.bgClass}`}
-                    >
-                      <SchematicOverlay
-                        variant={project.visualVariant}
-                        strokeColor={tone.strokeColor}
-                      />
+                    {project.thumbnailIcon ? (
+                      <div className="flex h-full w-full items-center justify-center lg:min-h-[72px] lg:w-[76px] lg:shrink-0">
+                        <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[#141414]/35 bg-transparent sm:h-12 sm:w-12 lg:h-[68px] lg:w-[68px]">
+                          <img
+                            src={project.thumbnailIcon}
+                            alt={project.title}
+                            referrerPolicy="no-referrer"
+                            className="h-[64px] w-[64px] max-w-none shrink-0 object-contain brightness-0 sm:h-[76px] sm:w-[76px] lg:h-[104px] lg:w-[104px]"
+                          />
+                        </div>
+                      </div>
+                    ) : project.cardImage ? (
+                      <div className="relative h-full w-full overflow-hidden rounded-[11px] border border-[#eae7df] bg-[#eef2f7] lg:min-h-[72px] lg:w-[76px] lg:shrink-0 lg:rounded-[13px]">
+                        <img
+                          src={project.cardImage}
+                          alt={project.previewAlt}
+                          referrerPolicy="no-referrer"
+                          className="absolute inset-0 h-full w-full object-cover object-top"
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        className={`relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[11px] p-1.5 lg:h-auto lg:w-[76px] lg:shrink-0 lg:rounded-[13px] lg:p-2 ${tone.bgClass}`}
+                      >
+                        <SchematicOverlay
+                          variant={project.visualVariant}
+                          strokeColor={tone.strokeColor}
+                        />
 
-                      <span className="relative z-10 font-mono text-[9px] opacity-75 tabular-nums">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
+                        <span className="relative z-10 font-mono text-[8px] opacity-75 tabular-nums lg:text-[9px]">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
 
-                      <p className="relative z-10 font-display text-[13px] font-extrabold italic tracking-tight leading-none tabular-nums">
-                        {project.kpiValue}
-                      </p>
-                    </div>
+                        <p className="relative z-10 font-display text-[9px] font-extrabold italic tracking-tight leading-none tabular-nums sm:text-[12px] lg:text-[13px]">
+                          {project.kpiValue}
+                        </p>
+                      </div>
+                    )}
 
-                    {/* Thumbnail Metadata & Title */}
-                    <div className="flex min-w-0 flex-1 flex-col justify-between py-0.5 pr-0.5">
+                    {/* Thumbnail Metadata & Title (Desktop only) */}
+                    <div className="hidden min-w-0 flex-1 flex-col justify-between py-0.5 pr-0.5 lg:flex">
                       <div>
                         <p className="truncate text-[10px] text-[#5c5b56]">{project.category}</p>
                         <h4 className="mt-0.5 line-clamp-2 font-display text-[13px] font-bold leading-snug tracking-tight text-[#0b0b0b] group-hover:text-[#d99726]">
@@ -226,36 +297,69 @@ export function PortfolioSection({
           {/* RIGHT COLUMN: Main Portfolio Detail Card (Visual Box on Left, Text Details on Right) */}
           <div className="rounded-[36px] border border-[#eae7df] bg-white p-5 md:p-7">
             <div className="grid h-full grid-cols-1 items-stretch gap-6 md:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[310px_minmax(0,1fr)] md:gap-7">
-              {/* Inner Left: Narrower Visual Showcase Panel with Unclipped Concave Cutout */}
-              <div className="relative min-h-[260px] md:min-h-full">
+              {/* Inner Left: Narrower Visual Showcase Panel with True Transparent Concave Cutout */}
+              <div ref={cardRef} className="relative min-h-[260px] md:min-h-full">
+                {cardClipPath && (
+                  <svg width="0" height="0" className="pointer-events-none absolute" aria-hidden="true">
+                    <defs>
+                      <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
+                        <path d={cardClipPath} />
+                      </clipPath>
+                    </defs>
+                  </svg>
+                )}
+
                 <div
-                  className={`relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[26px] p-6 transition-colors duration-200 ${activeTone.bgClass}`}
+                  className={
+                    activeProject.cardImage
+                      ? 'h-full w-full [filter:drop-shadow(0_20px_38px_rgba(11,11,11,0.22))]'
+                      : 'h-full w-full'
+                  }
                 >
-                  <SchematicOverlay
-                    variant={activeProject.visualVariant}
-                    strokeColor={activeTone.strokeColor}
-                  />
-
-                  <div className="relative z-10 flex items-center justify-between gap-2 text-[11px] opacity-75">
-                    <span className="truncate font-mono">{activeProject.company}</span>
-                    <span className="shrink-0 font-mono tabular-nums">{activeProject.year}</span>
-                  </div>
-
-                  <div className="relative z-10 my-auto py-6">
-                    <p
-                      className="font-display font-extrabold italic tracking-[-0.04em] leading-none tabular-nums"
-                      style={{ fontSize: 'clamp(2.4rem, 3.4vw, 3.4rem)' }}
+                  {activeProject.cardImage ? (
+                    <div
+                      style={cardClipPath ? { clipPath: `url(#${clipId})` } : undefined}
+                      className="relative h-[430px] w-full overflow-hidden rounded-[36px] bg-[#eef2f7] md:h-full md:min-h-[490px]"
                     >
-                      {activeProject.kpiValue}
-                    </p>
-                    <p className="mt-2.5 text-sm font-medium leading-snug opacity-85">
-                      {activeProject.kpiLabel}
-                    </p>
-                  </div>
+                      <img
+                        src={activeProject.cardImage}
+                        alt={activeProject.previewAlt}
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover object-top md:absolute md:inset-0"
+                      />
+                    </div>
+                  ) : (
+                    <div
+                      style={cardClipPath ? { clipPath: `url(#${clipId})` } : undefined}
+                      className={`relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[26px] p-6 transition-colors duration-200 ${activeTone.bgClass}`}
+                    >
+                      <SchematicOverlay
+                        variant={activeProject.visualVariant}
+                        strokeColor={activeTone.strokeColor}
+                      />
+
+                      <div className="relative z-10 flex items-center justify-between gap-2 text-[11px] opacity-75">
+                        <span className="truncate font-mono">{activeProject.company}</span>
+                        <span className="shrink-0 font-mono tabular-nums">{activeProject.year}</span>
+                      </div>
+
+                      <div className="relative z-10 my-auto py-6">
+                        <p
+                          className="font-display font-extrabold italic tracking-[-0.04em] leading-none tabular-nums"
+                          style={{ fontSize: 'clamp(2.4rem, 3.4vw, 3.4rem)' }}
+                        >
+                          {activeProject.kpiValue}
+                        </p>
+                        <p className="mt-2.5 text-sm font-medium leading-snug opacity-85">
+                          {activeProject.kpiLabel}
+                        </p>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
-                {/* Unclipped Concave Bottom-Right Cutout Button (Opens Fullscreen Detail View) */}
-                <div className="absolute -right-px -bottom-px z-10 flex h-[64px] w-[64px] items-end justify-end rounded-tl-[32px] bg-white pr-0.5 pb-0.5">
+                {/* Transparent Concave Bottom-Right Cutout Button (Opens Fullscreen Detail View) */}
+                <div className="absolute right-0 bottom-0 z-10 flex h-[60px] w-[60px] items-end justify-end pr-0.5 pb-0.5">
                   <button
                     type="button"
                     onClick={() => onOpenProjectModal(activeProject)}
@@ -264,26 +368,6 @@ export function PortfolioSection({
                   >
                     <Maximize2 className="h-4 w-4 stroke-[1.9]" aria-hidden="true" />
                   </button>
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-[23px] right-0"
-                  >
-                    <path d="M24 24 L24 0 A24 24 0 0 1 0 24 Z" fill="#ffffff" />
-                  </svg>
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                    className="pointer-events-none absolute bottom-0 -left-[23px]"
-                  >
-                    <path d="M24 24 L24 0 A24 24 0 0 1 0 24 Z" fill="#ffffff" />
-                  </svg>
                 </div>
               </div>
 

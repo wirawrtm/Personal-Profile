@@ -21,6 +21,9 @@ export interface PortfolioProject {
   kpiValue: string;
   kpiLabel: string;
   visualVariant: ProjectVisualVariant;
+  thumbnailIcon?: string;
+  cardImage?: string;
+  tabletImage?: string;
   previewImage: string;
   previewAlt: string;
   externalUrl?: string;
@@ -59,7 +62,7 @@ export const PROFILE_PORTRAIT_URL =
   '/src/assets/images/profile_studio_portrait_1796543292748.jpg';
 
 export const BRAND_LOGO_URL =
-  '/assets/aistudio/73C0AE44-1902-44E0-B8E6-9A68CE17E938_b9c22c9b.png';
+  '/assets/aistudio/File_-_2026-12-15T13_43_16_4fc0cb19.487Z';
 
 export const CV_PDF_URL = '/assets/aistudio/CV-ADITYA-ATS-V1_5605aa09.pdf';
 
@@ -139,9 +142,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     kpiValue: 'vilab.app',
     kpiLabel: 'Workflow Automation & Executive Decision Acceleration',
     visualVariant: 'decision-system',
-    previewImage: '/src/assets/images/showcase_vilab_decision_app_1796558402455.jpg',
+    thumbnailIcon: '/assets/aistudio/File_-_2026-12-15T13_58_25_9ab78708.863Z',
+    cardImage: '/assets/aistudio/File_-_2026-12-15T09_55_28_a7632fd1.459Z',
+    tabletImage: '/assets/aistudio/File_-_2026-12-15T13_06_20_d1d87589.957Z',
+    previewImage: '/assets/aistudio/File_-_2026-12-15T09_55_28_a7632fd1.459Z',
     previewAlt:
-      'Desktop view and mobile view screenshots of App-Based Decision Systems workflow automation dashboard',
+      'RADAR POG Analytics mobile application screenshot built by Aditya Wiratama showing 21.2 MT grand total and 1,337 partners',
     externalUrl: 'https://vilab.app',
     summary:
       'Architected and deployed custom operational applications and proprietary internal tools to automate workflow logic, streamline data consolidation, and accelerate executive decision-making.',

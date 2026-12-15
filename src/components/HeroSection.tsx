@@ -9,7 +9,16 @@ import {
 
 const WHATSAPP_URL = `https://wa.me/${CONTACT_INFO.phone.replace(/\D/g, '').replace(/^0/, '62')}`;
 
-const DIRECT_CIRCLES = [
+const RADAR_ICON_URL = '/assets/aistudio/File_-_2026-12-15T13_58_25_9ab78708.863Z';
+
+const DIRECT_CIRCLES: {
+  code: string;
+  label: string;
+  href: string;
+  external: boolean;
+  download: boolean;
+  iconUrl?: string;
+}[] = [
   {
     code: 'in',
     label: 'Aditya Wiratama on LinkedIn',
@@ -23,6 +32,14 @@ const DIRECT_CIRCLES = [
     href: CV_PDF_URL,
     external: false,
     download: true,
+  },
+  {
+    code: 'radarfire',
+    label: 'Open Radar Fire v5 (radarfirev5.vilab.app)',
+    href: 'https://radarfirev5.vilab.app',
+    external: true,
+    download: false,
+    iconUrl: RADAR_ICON_URL,
   },
 ];
 
@@ -119,9 +136,19 @@ export function HeroSection() {
                     rel={item.external ? 'noopener noreferrer' : undefined}
                     download={item.download ? 'CV-Aditya-Wiratama.pdf' : undefined}
                     aria-label={item.label}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#141414] bg-[#faf9f5] text-[12px] font-medium text-[#111111] transition-colors duration-150 hover:z-10 hover:bg-[#0b0b0b] hover:text-white focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b]"
+                    className="group inline-flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-[#141414] bg-[#faf9f5] text-[12px] font-medium text-[#111111] transition-colors duration-150 hover:z-10 hover:bg-[#0b0b0b] hover:text-white focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b]"
                   >
-                    {item.code}
+                    {item.iconUrl ? (
+                      <img
+                        src={item.iconUrl}
+                        alt=""
+                        aria-hidden="true"
+                        referrerPolicy="no-referrer"
+                        className="h-[62px] w-[62px] max-w-none shrink-0 object-contain brightness-0 transition-[filter] duration-150 group-hover:brightness-100"
+                      />
+                    ) : (
+                      item.code
+                    )}
                   </a>
                 ))}
               </div>
