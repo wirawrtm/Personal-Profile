@@ -132,8 +132,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'app-decision-systems',
-    title: 'App-Based Decision Systems',
-    subtitle: 'Custom Operational Applications & Internal Tools',
+    title: 'RADAR ADVANTA',
+    subtitle: 'Channel Inventory, POG & Weekly Monitoring System',
     category: 'Decision Systems',
     year: '2023 – Present',
     company: 'PT Advanta Seeds Indonesia · vilab.app',
@@ -148,13 +148,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'RADAR POG Analytics mobile application screenshot built by Aditya Wiratama showing 21.2 MT grand total and 1,337 partners',
     externalUrl: 'https://vilab.app',
     summary:
-      'Architected and deployed custom operational applications and proprietary internal tools to automate workflow logic, streamline data consolidation, and accelerate executive decision-making.',
+      'Centralized field-to-executive web platform tracking distributor and kiosk stock, weekly POG movement, LOT aging, and month-end reconciliation.',
     role: 'Business Analyst (Commercial & Business Controller)',
     frameworks: ['Decision Support Automation', 'Executive Dashboard Development', 'Advanced Excel'],
     outcomes: [
-      'Automated operational workflow logic across commercial and supply teams.',
-      'Streamlined cross-functional data consolidation for management reporting.',
-      'Accelerated executive decision-making through custom internal web tools and vilab.app.',
+      'Automated weekly stock-in, POG tracking, and LOT-level reconciliation.',
+      'Real-time visibility into stock velocity, aging, and channel coverage.',
+      'Streamlined Executive and Director summaries for faster commercial decisions.',
     ],
   },
   {

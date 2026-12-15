@@ -70,11 +70,8 @@ export function ExperienceSection() {
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Intro + Key Metrics + Education Column */}
           <div className="lg:col-span-4">
-            <p className="text-xs font-medium text-[#5c5b56]">
-              Work Experience / 2019 – Present
-            </p>
             <h2
-              className="mt-2 font-display font-extrabold tracking-[-0.04em] text-[#0b0b0b]"
+              className="font-display font-extrabold tracking-[-0.04em] text-[#0b0b0b]"
               style={{
                 fontSize: 'clamp(2rem, 3.8vw, 3.25rem)',
                 lineHeight: 0.98,

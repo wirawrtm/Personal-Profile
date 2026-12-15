@@ -179,11 +179,8 @@ export function PortfolioSection({
       <div className="mx-auto max-w-[1380px] px-5 md:px-10">
         {/* Header Row */}
         <div className="max-w-xl">
-          <p className="text-xs font-medium text-[#5c5b56]">
-            Portfolio &amp; Initiatives / Measurable Impact
-          </p>
           <h2
-            className="mt-2 font-display font-extrabold tracking-[-0.04em] text-[#0b0b0b]"
+            className="font-display font-extrabold tracking-[-0.04em] text-[#0b0b0b]"
             style={{
               fontSize: 'clamp(2rem, 4vw, 3.5rem)',
               lineHeight: 0.98,

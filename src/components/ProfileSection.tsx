@@ -120,11 +120,8 @@ export function ProfileSection() {
           {/* Right Bio + Core Expertise + 4 Skill Pillars */}
           <div className="flex flex-col justify-between lg:col-span-7">
             <div>
-              <p className="text-xs font-medium text-[#5c5b56]">
-                Professional Summary / Core Expertise
-              </p>
               <h2
-                className="mt-3 font-display font-extrabold tracking-[-0.04em] text-[#0b0b0b]"
+                className="font-display font-extrabold tracking-[-0.04em] text-[#0b0b0b]"
                 style={{
                   fontSize: 'clamp(2rem, 3.8vw, 3.2rem)',
                   lineHeight: 1.02,
