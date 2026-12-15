@@ -9,7 +9,7 @@ import {
 
 const WHATSAPP_URL = `https://wa.me/${CONTACT_INFO.phone.replace(/\D/g, '').replace(/^0/, '62')}`;
 
-const RADAR_ICON_URL = '/assets/aistudio/File_-_2026-12-15T13_58_25_9ab78708.863Z';
+const RADAR_ICON_URL = '/assets/optimized/radar-icon.webp';
 
 const DIRECT_CIRCLES: {
   code: string;
@@ -144,7 +144,7 @@ export function HeroSection() {
                         alt=""
                         aria-hidden="true"
                         referrerPolicy="no-referrer"
-                        className="h-[62px] w-[62px] max-w-none shrink-0 object-contain brightness-0 transition-[filter] duration-150 group-hover:brightness-100"
+                        className="h-6 w-6 object-contain brightness-0 transition-[filter] duration-150 group-hover:brightness-100"
                       />
                     ) : (
                       item.code

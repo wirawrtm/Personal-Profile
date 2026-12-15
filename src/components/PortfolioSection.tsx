@@ -221,7 +221,7 @@ export function PortfolioSection({
                             src={project.thumbnailIcon}
                             alt={project.title}
                             referrerPolicy="no-referrer"
-                            className="h-[64px] w-[64px] max-w-none shrink-0 object-contain brightness-0 sm:h-[76px] sm:w-[76px] lg:h-[104px] lg:w-[104px]"
+                            className="h-7 w-7 object-contain brightness-0 sm:h-8 sm:w-8 lg:h-11 lg:w-11"
                           />
                         </div>
                       </div>
@@ -296,6 +296,9 @@ export function PortfolioSection({
 
           {/* RIGHT COLUMN: Main Portfolio Detail Card (Visual Box on Left, Text Details on Right) */}
           <div className="rounded-[36px] border border-[#eae7df] bg-white p-5 md:p-7">
+            <h3 className="mb-4 font-display text-2xl font-extrabold tracking-tight text-[#0b0b0b] md:hidden">
+              {activeProject.title}
+            </h3>
             <div className="grid h-full grid-cols-1 items-stretch gap-6 md:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[310px_minmax(0,1fr)] md:gap-7">
               {/* Inner Left: Narrower Visual Showcase Panel with True Transparent Concave Cutout */}
               <div ref={cardRef} className="relative min-h-[260px] md:min-h-full">
@@ -375,10 +378,10 @@ export function PortfolioSection({
               <div className="flex flex-col justify-between py-0.5">
                 <div>
                   {/* Title, Subtitle & Summary */}
-                  <h3 className="font-display text-2xl font-extrabold tracking-tight text-[#0b0b0b] xl:text-[28px]">
+                  <h3 className="hidden font-display text-2xl font-extrabold tracking-tight text-[#0b0b0b] md:block xl:text-[28px]">
                     {activeProject.title}
                   </h3>
-                  <p className="mt-1 text-sm font-medium text-[#5c5b56]">
+                  <p className="text-sm font-medium text-[#5c5b56] md:mt-1">
                     {activeProject.subtitle}
                   </p>
                   <p className="mt-3.5 text-sm leading-relaxed text-[#2c2c29]">

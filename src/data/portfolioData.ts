@@ -55,14 +55,12 @@ export interface MetricItem {
   label: string;
 }
 
-export const HERO_PORTRAIT_URL =
-  '/assets/aistudio/55A52531-4134-47A4-A8E0-F8DC1E704B99_889e46f2.png';
+export const HERO_PORTRAIT_URL = '/assets/optimized/hero-portrait.webp';
 
 export const PROFILE_PORTRAIT_URL =
   '/src/assets/images/profile_studio_portrait_1796543292748.jpg';
 
-export const BRAND_LOGO_URL =
-  '/assets/aistudio/File_-_2026-12-15T13_43_16_4fc0cb19.487Z';
+export const BRAND_LOGO_URL = '/assets/optimized/brand-logo.webp';
 
 export const CV_PDF_URL = '/assets/aistudio/CV-ADITYA-ATS-V1_5605aa09.pdf';
 
@@ -142,10 +140,10 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     kpiValue: 'vilab.app',
     kpiLabel: 'Workflow Automation & Executive Decision Acceleration',
     visualVariant: 'decision-system',
-    thumbnailIcon: '/assets/aistudio/File_-_2026-12-15T13_58_25_9ab78708.863Z',
-    cardImage: '/assets/aistudio/File_-_2026-12-15T09_55_28_a7632fd1.459Z',
-    tabletImage: '/assets/aistudio/File_-_2026-12-15T13_06_20_d1d87589.957Z',
-    previewImage: '/assets/aistudio/File_-_2026-12-15T09_55_28_a7632fd1.459Z',
+    thumbnailIcon: '/assets/optimized/radar-icon.webp',
+    cardImage: '/assets/optimized/radar-mobile.webp',
+    tabletImage: '/assets/optimized/radar-tablet.webp',
+    previewImage: '/assets/optimized/radar-mobile.webp',
     previewAlt:
       'RADAR POG Analytics mobile application screenshot built by Aditya Wiratama showing 21.2 MT grand total and 1,337 partners',
     externalUrl: 'https://vilab.app',

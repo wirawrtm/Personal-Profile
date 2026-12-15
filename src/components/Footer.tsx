@@ -11,7 +11,7 @@ export function Footer() {
               alt=""
               aria-hidden="true"
               referrerPolicy="no-referrer"
-              className="h-[87px] w-[116px] max-w-none shrink-0 object-contain brightness-0"
+              className="h-5 w-auto object-contain brightness-0"
             />
           </span>
           <span>
