@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 import {
   PORTFOLIO_PROJECTS,
@@ -128,8 +128,7 @@ export function PortfolioSection({
   onOpenProjectModal,
 }: PortfolioSectionProps) {
   const filteredProjects = PORTFOLIO_PROJECTS;
-  const cardRef = useRef<HTMLDivElement>(null);
-  const clipId = useId();
+  const clippedRef = useRef<HTMLDivElement>(null);
   const [cardSize, setCardSize] = useState({ width: 0, height: 0 });
 
   const activeIndex = Math.max(
@@ -139,13 +138,13 @@ export function PortfolioSection({
   const activeProject = filteredProjects[activeIndex] ?? filteredProjects[0];
 
   useLayoutEffect(() => {
-    const el = cardRef.current;
+    const el = clippedRef.current;
     if (!el) return;
 
     const updateSize = () => {
       const rect = el.getBoundingClientRect();
-      const width = Math.round(rect.width);
-      const height = Math.round(rect.height);
+      const width = Number(rect.width.toFixed(2));
+      const height = Number(rect.height.toFixed(2));
       setCardSize((prev) =>
         prev.width === width && prev.height === height ? prev : { width, height },
       );
@@ -154,8 +153,12 @@ export function PortfolioSection({
     updateSize();
     const observer = new ResizeObserver(updateSize);
     observer.observe(el);
-    return () => observer.disconnect();
-  }, [activeProject.id]);
+    window.addEventListener('resize', updateSize);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', updateSize);
+    };
+  }, [activeProject.id, activeProject.cardImage]);
 
   const handleStep = (direction: 'prev' | 'next') => {
     if (filteredProjects.length <= 1) return;
@@ -299,42 +302,55 @@ export function PortfolioSection({
             <h3 className="mb-4 font-display text-2xl font-extrabold tracking-tight text-[#0b0b0b] md:hidden">
               {activeProject.title}
             </h3>
-            <div className="grid h-full grid-cols-1 items-stretch gap-6 md:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[310px_minmax(0,1fr)] md:gap-7">
+            <div className="grid grid-cols-1 items-stretch gap-6 md:h-full md:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[310px_minmax(0,1fr)] md:gap-7">
               {/* Inner Left: Narrower Visual Showcase Panel with True Transparent Concave Cutout */}
-              <div ref={cardRef} className="relative min-h-[260px] md:min-h-full">
-                {cardClipPath && (
-                  <svg width="0" height="0" className="pointer-events-none absolute" aria-hidden="true">
-                    <defs>
-                      <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
-                        <path d={cardClipPath} />
-                      </clipPath>
-                    </defs>
-                  </svg>
-                )}
-
+              <div
+                className={`relative flex w-full flex-col ${
+                  activeProject.cardImage
+                    ? 'h-[430px] md:h-full md:min-h-[490px]'
+                    : 'min-h-[260px] md:h-full md:min-h-[490px]'
+                }`}
+              >
                 <div
                   className={
                     activeProject.cardImage
-                      ? 'h-full w-full [filter:drop-shadow(0_20px_38px_rgba(11,11,11,0.22))]'
-                      : 'h-full w-full'
+                      ? 'flex w-full flex-1 flex-col [filter:drop-shadow(0_26px_46px_rgba(11,11,11,0.34))_drop-shadow(0_8px_18px_rgba(11,11,11,0.16))]'
+                      : 'flex w-full flex-1 flex-col'
                   }
                 >
                   {activeProject.cardImage ? (
                     <div
-                      style={cardClipPath ? { clipPath: `url(#${clipId})` } : undefined}
-                      className="relative h-[430px] w-full overflow-hidden rounded-[36px] bg-[#eef2f7] md:h-full md:min-h-[490px]"
+                      ref={clippedRef}
+                      style={cardClipPath ? { clipPath: `path("${cardClipPath}")` } : undefined}
+                      className={`relative w-full flex-1 overflow-hidden bg-[#eef2f7] ${
+                        cardClipPath ? '' : 'rounded-[36px]'
+                      }`}
                     >
                       <img
                         src={activeProject.cardImage}
                         alt={activeProject.previewAlt}
                         referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover object-top md:absolute md:inset-0"
+                        className="absolute inset-0 h-full w-full object-cover object-top"
                       />
+                      {cardClipPath && (
+                        <svg
+                          viewBox={`0 0 ${cardSize.width} ${cardSize.height}`}
+                          preserveAspectRatio="none"
+                          fill="none"
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+                        >
+                          <path d={cardClipPath} stroke="#D0e4fe" strokeWidth="4" />
+                        </svg>
+                      )}
                     </div>
                   ) : (
                     <div
-                      style={cardClipPath ? { clipPath: `url(#${clipId})` } : undefined}
-                      className={`relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[26px] p-6 transition-colors duration-200 ${activeTone.bgClass}`}
+                      ref={clippedRef}
+                      style={cardClipPath ? { clipPath: `path("${cardClipPath}")` } : undefined}
+                      className={`relative flex w-full flex-1 flex-col justify-between overflow-hidden p-6 transition-colors duration-200 ${
+                        cardClipPath ? '' : 'rounded-[26px]'
+                      } ${activeTone.bgClass}`}
                     >
                       <SchematicOverlay
                         variant={activeProject.visualVariant}
