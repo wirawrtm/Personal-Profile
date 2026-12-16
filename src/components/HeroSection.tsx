@@ -2,7 +2,6 @@ import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import {
   CONTACT_INFO,
-  CV_PDF_URL,
   HERO_METRICS,
   HERO_PORTRAIT_URL,
 } from '../data/portfolioData';
@@ -25,13 +24,6 @@ const DIRECT_CIRCLES: {
     href: CONTACT_INFO.linkedinUrl,
     external: true,
     download: false,
-  },
-  {
-    code: 'cv',
-    label: 'Download Aditya Wiratama CV (PDF)',
-    href: CV_PDF_URL,
-    external: false,
-    download: true,
   },
   {
     code: 'radarfire',

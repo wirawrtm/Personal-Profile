@@ -1,8 +1,7 @@
-import { ArrowUpRight, Download } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import {
   CONTACT_INFO,
   CORE_EXPERTISE,
-  CV_PDF_URL,
   SKILL_GROUPS,
 } from '../data/portfolioData';
 
@@ -92,28 +91,6 @@ export function ProfileSection() {
                   <path d="M28 28 L28 0 A28 28 0 0 1 0 28 Z" fill="#faf9f5" />
                 </svg>
               </div>
-            </div>
-
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#5c5b56]">
-              <span>
-                Web App:{' '}
-                <a
-                  href={CONTACT_INFO.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-[#0b0b0b] underline-offset-4 hover:underline"
-                >
-                  {CONTACT_INFO.websiteDisplay}
-                </a>
-              </span>
-              <a
-                href={CV_PDF_URL}
-                download="CV-Aditya-Wiratama.pdf"
-                className="inline-flex items-center gap-1.5 font-semibold text-[#0b0b0b] underline-offset-4 hover:text-[#d99726] hover:underline"
-              >
-                <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Download Full CV (PDF)</span>
-              </a>
             </div>
           </div>
 
