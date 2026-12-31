@@ -1,6 +1,5 @@
 import {
   Briefcase,
-  Download,
   Globe,
   GraduationCap,
   Linkedin,
@@ -9,7 +8,6 @@ import {
 } from 'lucide-react';
 import {
   CONTACT_INFO,
-  CV_PDF_URL,
   EDUCATION_ITEMS,
   WORK_EXPERIENCES,
 } from '../data/portfolioData';
@@ -204,17 +202,6 @@ export function ExperienceSection() {
                   </a>
                 </div>
               </div>
-
-              <div className="border-t border-[#eae7df] pt-4">
-                <a
-                  href={CV_PDF_URL}
-                  download="CV-Aditya-Wiratama.pdf"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#0b0b0b] px-4 py-2 text-xs font-semibold text-[#0b0b0b] transition-colors hover:bg-[#0b0b0b] hover:text-white"
-                >
-                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Download Aditya Wiratama CV (PDF)</span>
-                </a>
-              </div>
             </div>
           </div>
 
@@ -277,11 +264,17 @@ export function ExperienceSection() {
                           <p>{exp.summary}</p>
 
                           {exp.highlights.map((item) => (
-                            <p key={item.label}>
-                              <span className="font-display text-[15.5px] font-bold tracking-tight text-[#d99726]">
-                                {item.label}
-                              </span>{' '}
-                              — {item.detail}
+                            <p key={item.label} className="flex items-start gap-2.5">
+                              <span
+                                aria-hidden="true"
+                                className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#f4b852]"
+                              />
+                              <span>
+                                <span className="font-display text-[15.5px] font-bold tracking-tight text-[#0b0b0b]">
+                                  {item.label}
+                                </span>{' '}
+                                — {item.detail}
+                              </span>
                             </p>
                           ))}
                         </div>

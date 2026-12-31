@@ -158,6 +158,33 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     ],
   },
   {
+    id: 'weekly-monitoring',
+    title: 'Weekly Monitoring',
+    subtitle: 'Indonesia – Vegetables · POG, Activity & PO Plan Tracker',
+    category: 'Decision Systems',
+    year: '2023 – Present',
+    company: 'PT Advanta Seeds Indonesia · vilab.app',
+    kpiValue: 'vilab.app',
+    kpiLabel: 'Weekly POG Achievement & Commitment Tracking',
+    visualVariant: 'decision-system',
+    thumbnailIcon: '/assets/optimized/weekly-icon.webp',
+    cardImage: '/assets/optimized/weekly-mobile.webp',
+    tabletImage: '/assets/optimized/weekly-tablet.webp',
+    previewImage: '/assets/optimized/weekly-mobile.webp',
+    previewAlt:
+      'Weekly Monitoring mobile application screenshot showing Indonesia Vegetables POG 98% total actual against 16.439 KG commitment across W1 to W4',
+    externalUrl: 'https://vilab.app',
+    summary:
+      'Executive and regional weekly performance tracking platform monitoring Actual vs. Commitment POG achievement, MTD variance, and hybrid-level contribution across East and West territories.',
+    role: 'Business Analyst (Commercial & Business Controller)',
+    frameworks: ['Weekly POG Monitoring', 'Territory Performance', 'Decision Support Automation'],
+    outcomes: [
+      'Real-time W1–W4 actual vs. commitment tracking across East and West territories.',
+      'Hybrid-wise and distributor-wise variance visibility covering Fresh Corn and Vegetables.',
+      'Unified POG, Activity, and PO Plan monitoring for fast weekly commercial reviews.',
+    ],
+  },
+  {
     id: 'revenue-strategy-alignment',
     title: 'Revenue Strategy & Alignment',
     subtitle: 'Cross-Functional Commercial Growth Execution',

@@ -195,7 +195,7 @@ export function PortfolioSection({
         <div className="mt-10 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[270px_minmax(0,1fr)] lg:gap-7">
           {/* LEFT COLUMN: Icon-only Horizontal Row on Mobile, Full Vertical Stack on Desktop */}
           <div className="flex flex-col justify-between gap-3">
-            <div className="grid grid-cols-5 gap-2 lg:grid-cols-1 lg:gap-2.5">
+            <div className="grid grid-cols-6 gap-1.5 sm:gap-2 lg:grid-cols-1 lg:gap-2.5">
               {filteredProjects.map((project, idx) => {
                 const isSelected = project.id === activeProject.id;
                 const tone = getCardTone(project.visualVariant);
@@ -207,7 +207,7 @@ export function PortfolioSection({
                     onClick={() => onChangeActiveProject(project.id)}
                     aria-pressed={isSelected}
                     aria-label={project.title}
-                    className={`group flex aspect-square items-center justify-center rounded-[16px] border p-1.5 text-left transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b] lg:aspect-auto lg:items-stretch lg:justify-start lg:gap-2.5 lg:rounded-[20px] lg:p-2 ${
+                    className={`group flex aspect-square items-center justify-center rounded-[14px] border p-1 text-left transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b] sm:rounded-[16px] sm:p-1.5 lg:aspect-auto lg:items-stretch lg:justify-start lg:gap-2.5 lg:rounded-[20px] lg:p-2 ${
                       isSelected
                         ? 'border-[#0b0b0b] bg-white shadow-[0_14px_32px_-16px_rgba(11,11,11,0.22)]'
                         : 'border-[#eae7df] bg-[#faf9f5] hover:border-[#0b0b0b]/40 hover:bg-white'
@@ -216,12 +216,12 @@ export function PortfolioSection({
                     {/* Compact Thumbnail Visual Swatch */}
                     {project.thumbnailIcon ? (
                       <div className="flex h-full w-full items-center justify-center lg:min-h-[72px] lg:w-[76px] lg:shrink-0">
-                        <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[#141414]/35 bg-transparent sm:h-12 sm:w-12 lg:h-[68px] lg:w-[68px]">
+                        <div className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-[#141414]/35 bg-transparent sm:h-11 sm:w-11 lg:h-[68px] lg:w-[68px]">
                           <img
                             src={project.thumbnailIcon}
                             alt={project.title}
                             referrerPolicy="no-referrer"
-                            className="h-7 w-7 object-contain brightness-0 sm:h-8 sm:w-8 lg:h-11 lg:w-11"
+                            className="h-5 w-5 object-contain brightness-0 sm:h-7 sm:w-7 lg:h-11 lg:w-11"
                           />
                         </div>
                       </div>
