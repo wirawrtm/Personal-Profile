@@ -215,13 +215,19 @@ export function PortfolioSection({
                   >
                     {/* Compact Thumbnail Visual Swatch */}
                     {project.thumbnailIcon ? (
-                      <div className="flex h-full w-full items-center justify-center lg:min-h-[72px] lg:w-[76px] lg:shrink-0">
-                        <div className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-[#141414]/35 bg-transparent sm:h-11 sm:w-11 lg:h-[68px] lg:w-[68px]">
+                      <div className="flex h-full w-full items-center justify-center lg:min-h-[76px] lg:w-[76px] lg:shrink-0">
+                        <div
+                          className={`relative flex aspect-square h-full max-h-11 w-full max-w-11 items-center justify-center overflow-hidden rounded-full border sm:max-h-12 sm:max-w-12 lg:h-[72px] lg:max-h-none lg:w-[72px] lg:max-w-none ${
+                            project.thumbnailDarkBg
+                              ? 'border-[#0b0b0b] bg-[#0b0b0b]'
+                              : 'border-[#141414]/35 bg-transparent'
+                          }`}
+                        >
                           <img
                             src={project.thumbnailIcon}
                             alt={project.title}
                             referrerPolicy="no-referrer"
-                            className="h-5 w-5 object-contain brightness-0 sm:h-7 sm:w-7 lg:h-11 lg:w-11"
+                            className="h-[74%] w-[74%] object-contain"
                           />
                         </div>
                       </div>

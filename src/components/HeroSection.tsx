@@ -18,6 +18,7 @@ const DIRECT_CIRCLES: {
   external: boolean;
   download: boolean;
   iconUrl?: string;
+  darkBg?: boolean;
 }[] = [
   {
     code: 'in',
@@ -33,6 +34,7 @@ const DIRECT_CIRCLES: {
     external: true,
     download: false,
     iconUrl: RADAR_ICON_URL,
+    darkBg: true,
   },
   {
     code: 'weekly-monitoring',
@@ -123,7 +125,7 @@ export function HeroSection() {
             </div>
 
             {/* Touching circular direct buttons + extending faint hairline + My WhatsApp & My Project buttons */}
-            <div className="mt-8 flex flex-wrap items-center gap-2 sm:flex-nowrap sm:gap-3 md:mt-10 lg:mt-12">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:flex-nowrap sm:justify-start md:mt-10 lg:mt-12">
               <div
                 className="flex shrink-0 items-center -space-x-px"
                 role="group"
@@ -137,7 +139,11 @@ export function HeroSection() {
                     rel={item.external ? 'noopener noreferrer' : undefined}
                     download={item.download ? 'CV-Aditya-Wiratama.pdf' : undefined}
                     aria-label={item.label}
-                    className="group inline-flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-[#141414] bg-[#faf9f5] text-[12px] font-medium text-[#111111] transition-colors duration-150 hover:z-10 hover:bg-[#0b0b0b] hover:text-white focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b]"
+                    className={`group inline-flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-[#141414] text-[12px] font-medium transition-colors duration-150 hover:z-10 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b] ${
+                      item.darkBg
+                        ? 'bg-[#0b0b0b] text-white hover:bg-[#1f1f1d]'
+                        : 'bg-[#faf9f5] text-[#111111] hover:bg-[#0b0b0b] hover:text-white'
+                    }`}
                   >
                     {item.iconUrl ? (
                       <img
@@ -145,7 +151,7 @@ export function HeroSection() {
                         alt=""
                         aria-hidden="true"
                         referrerPolicy="no-referrer"
-                        className="h-6 w-6 object-contain brightness-0 transition-[filter] duration-150 group-hover:brightness-100"
+                        className="h-6 w-6 object-contain"
                       />
                     ) : (
                       item.code
@@ -154,7 +160,7 @@ export function HeroSection() {
                 ))}
               </div>
               <div className="hidden h-px min-w-3 flex-1 bg-[#eae7df] sm:block" aria-hidden="true" />
-              <div className="ml-auto flex items-center gap-2 sm:ml-0 sm:gap-2.5">
+              <div className="flex items-center gap-2 sm:gap-2.5">
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"

@@ -22,6 +22,7 @@ export interface PortfolioProject {
   kpiLabel: string;
   visualVariant: ProjectVisualVariant;
   thumbnailIcon?: string;
+  thumbnailDarkBg?: boolean;
   cardImage?: string;
   tabletImage?: string;
   previewImage: string;
@@ -140,6 +141,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     kpiLabel: 'Workflow Automation & Executive Decision Acceleration',
     visualVariant: 'decision-system',
     thumbnailIcon: '/assets/optimized/radar-icon.webp',
+    thumbnailDarkBg: true,
     cardImage: '/assets/optimized/radar-mobile.webp',
     tabletImage: '/assets/optimized/radar-tablet.webp',
     previewImage: '/assets/optimized/radar-mobile.webp',
