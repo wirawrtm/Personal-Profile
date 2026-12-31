@@ -125,7 +125,7 @@ export function HeroSection() {
             </div>
 
             {/* Touching circular direct buttons + extending faint hairline + My WhatsApp & My Project buttons */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:flex-nowrap sm:justify-start md:mt-10 lg:mt-12">
+            <div className="mt-8 flex flex-col-reverse items-center gap-3 sm:flex-row sm:flex-nowrap sm:justify-start md:mt-10 lg:mt-12">
               <div
                 className="flex shrink-0 items-center -space-x-px"
                 role="group"
