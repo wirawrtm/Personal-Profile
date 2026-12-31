@@ -9,6 +9,7 @@ import {
 const WHATSAPP_URL = `https://wa.me/${CONTACT_INFO.phone.replace(/\D/g, '').replace(/^0/, '62')}`;
 
 const RADAR_ICON_URL = '/assets/optimized/radar-icon.webp';
+const WEEKLY_ICON_URL = '/assets/optimized/weekly-icon.webp';
 
 const DIRECT_CIRCLES: {
   code: string;
@@ -32,6 +33,14 @@ const DIRECT_CIRCLES: {
     external: true,
     download: false,
     iconUrl: RADAR_ICON_URL,
+  },
+  {
+    code: 'weekly-monitoring',
+    label: 'Open Weekly Monitoring (vilab.app)',
+    href: CONTACT_INFO.websiteUrl,
+    external: true,
+    download: false,
+    iconUrl: WEEKLY_ICON_URL,
   },
 ];
 
