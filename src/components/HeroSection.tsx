@@ -36,8 +36,8 @@ const DIRECT_CIRCLES: {
   },
   {
     code: 'weekly-monitoring',
-    label: 'Open Weekly Monitoring (vilab.app)',
-    href: CONTACT_INFO.websiteUrl,
+    label: 'Open Weekly Monitoring (vgweekly.vilab.app)',
+    href: 'https://vgweekly.vilab.app',
     external: true,
     download: false,
     iconUrl: WEEKLY_ICON_URL,

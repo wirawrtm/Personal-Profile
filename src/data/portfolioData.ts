@@ -62,7 +62,7 @@ export const PROFILE_PORTRAIT_URL =
 
 export const BRAND_LOGO_URL = '/assets/optimized/brand-logo.webp';
 
-export const CV_PDF_URL = '/assets/aistudio/CV-ADITYA-ATS-V1_5605aa09.pdf';
+export const CV_PDF_URL = '/assets/aistudio/CV-ADITYA-ATS-V2_37dc8736.pdf';
 
 export const CONTACT_INFO = {
   fullName: 'Aditya Wiratama',
@@ -90,15 +90,14 @@ export const HERO_METRICS: MetricItem[] = [
 
 export const CORE_EXPERTISE: string[] = [
   'Commercial Strategy & Business Controlling',
-  'Integrated Demand & Supply Alignment',
+  'Top-Line & Bottom-Line Management',
+  'IBP & S&OP Alignment',
   'App-Based Decision Systems',
-  'Revenue & Sales Performance Optimization',
+  'Revenue & Margin Optimization',
   'Strategic Territory Planning',
-  'Channel Inventory Optimization',
+  'Channel Inventory Control',
   'Demand Forecasting',
   'Financial Performance Analysis',
-  'Executive Dashboard Development',
-  'Cross-Functional Stakeholder Management',
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
@@ -173,7 +172,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     previewImage: '/assets/optimized/weekly-mobile.webp',
     previewAlt:
       'Weekly Monitoring mobile application screenshot showing Indonesia Vegetables POG 98% total actual against 16.439 KG commitment across W1 to W4',
-    externalUrl: 'https://vilab.app',
+    externalUrl: 'https://vgweekly.vilab.app',
     summary:
       'Executive and regional weekly performance tracking platform monitoring Actual vs. Commitment POG achievement, MTD variance, and hybrid-level contribution across East and West territories.',
     role: 'Business Analyst (Commercial & Business Controller)',
@@ -285,7 +284,7 @@ export const WORK_EXPERIENCES: WorkExperience[] = [
     role: 'Business Analyst (Commercial & Business Controller)',
     company: 'PT Advanta Seeds Indonesia',
     summary:
-      'Bridging market demand with supply chain execution in a multinational environment to drive commercial growth, optimize channel inventory health, and accelerate executive decision-making.',
+      'Managing top-line growth and bottom-line efficiency in a multinational environment by bridging market demand with supply chain execution.',
     highlights: [
       {
         label: 'Market & Supply Alignment',
@@ -293,31 +292,31 @@ export const WORK_EXPERIENCES: WorkExperience[] = [
           'Synchronized market demand forecasts with supply chain execution, ensuring seamless product availability and eliminating stockouts.',
       },
       {
-        label: 'Commercial & Inventory Optimization',
+        label: 'Top-Line Growth',
         detail:
-          'Optimized channel partners inventory levels, resulting in a 50% reduction in stock returns and improved cash flow efficiency.',
+          'Delivered 50% YoY revenue growth by aligning commercial targets, sales execution, and cross-functional planning cycles.',
       },
       {
-        label: 'Revenue Strategy & Alignment',
+        label: 'Bottom-Line Efficiency, Commercial & Inventory Optimization',
         detail:
-          'Achieved 50% YoY revenue growth by aligning commercial goals, sales execution, and cross-functional planning cycles.',
+          'Cut stock returns by 50% and improved cash flow by optimizing channel partner inventory levels.',
       },
       {
         label: 'App-Based Decision Systems',
         detail:
-          'Architected and deployed custom operational applications and proprietary internal tools to automate workflow logic, streamline data consolidation, and accelerate executive decision-making.',
+          'Built custom internal apps to automate workflows, consolidate data, and accelerate executive decisions.',
       },
       {
-        label: 'Territory & Market Growth',
+        label: 'Territory Planning & Market Growth',
         detail:
-          'Designed strategic territory planning frameworks to maximize market penetration and sales velocity across distribution channels.',
+          'Designed strategic territory frameworks to boost market penetration and sales velocity across distribution channels.',
       },
     ],
     disciplines: [
       'Commercial Controlling',
+      'Top-Line & Bottom-Line Management',
       'IBP & S&OP',
       'Decision Systems',
-      'Demand Forecasting',
     ],
   },
   {

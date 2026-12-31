@@ -428,7 +428,7 @@ export function PortfolioSection({
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0b0b0b] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#f4b852] hover:text-[#0b0b0b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b0b0b]"
                       >
-                        <span>Visit {activeProject.kpiValue}</span>
+                        <span>Visit Webapp</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     )}

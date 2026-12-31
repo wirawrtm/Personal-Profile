@@ -42,7 +42,7 @@ export function ProfileSection() {
                     <p className="font-display text-3xl font-extrabold italic text-white tabular-nums">
                       -50%
                     </p>
-                    <p className="mt-1 text-xs text-white/70">Reduction in Stock Returns</p>
+                    <p className="mt-1 text-xs text-white/70">Lower Stock Returns</p>
                   </div>
                   <div>
                     <p className="font-display text-3xl font-extrabold italic text-[#f4b852] tabular-nums">
@@ -105,21 +105,18 @@ export function ProfileSection() {
                   textWrap: 'balance',
                 }}
               >
-                bridging market demand with supply chain execution
+                managing top-line growth &amp; bottom-line efficiency
               </h2>
 
               <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-[#2c2c29]">
                 <p>
-                  Commercial-minded Business Analyst and Business Controller with 3+ years of
-                  experience in multinational environments, specializing in bridging market demand
-                  with supply chain execution.
+                  Commercial-minded Business Analyst &amp; Business Controller (3+ years in
+                  multinational environments) specializing in managing top-line growth and
+                  bottom-line efficiency by bridging market demand with supply chain execution.
                 </p>
                 <p>
-                  Proven track record in driving commercial growth, delivering 50% YoY revenue
-                  growth, and achieving a 50% reduction in stock returns through structured demand
-                  planning and custom decision systems. Strong capability in steering
-                  cross-functional alignment across Commercial, Supply Chain, and Management teams
-                  to optimize revenue and inventory health.
+                  Proven track record delivering 50% YoY revenue growth and 50% lower stock returns
+                  through structured demand planning, inventory control, and custom decision systems.
                 </p>
               </div>
 
